@@ -38,7 +38,7 @@ public class SowController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@Valid @PathVariable Long id) {
-        sowService.disableBySowById(id);
+        sowService.delete(id);
         return ResponseEntity.ok().build();
     }
 

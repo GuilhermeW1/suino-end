@@ -23,24 +23,5 @@ public class Insemination {
     private Long id;
 
     @Column
-    private LocalDate inseminationDate;
-
-    @Column
     private String tato;
-
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "cycle_id")
-    private ReproductiveCycle cycle;
-
-    @OneToOne(mappedBy = "insemination")
-    private Farrowing farrowing;
-
-    @CreationTimestamp
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
-
-    private Boolean isActive;
 }

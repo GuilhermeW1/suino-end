@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table
-public class Farrowing {
+public class Farrowing extends Sow{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,23 +35,4 @@ public class Farrowing {
     @Column
     private Integer totalBorn;
 
-    @OneToOne(optional = false)
-    @JoinColumn(name = "cycle_id")
-    private ReproductiveCycle cycle;
-
-    @OneToOne(optional = false)
-    @JoinColumn(name = "insemination_id")
-    private Insemination insemination;
-
-    @CreationTimestamp
-    @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
-
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
-
-    private LocalDateTime deletedAt;
-
-    @Column(nullable = false, columnDefinition = "boolean default true")
-    private Boolean isActive;
 }

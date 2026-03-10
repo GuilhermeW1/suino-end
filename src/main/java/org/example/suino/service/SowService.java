@@ -17,7 +17,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SowService {
     private final SowRepository sowRepository;
-    private final ReproductiveCycleService reproductiveCycleService;
 
     public List<Sow> getAllActive() {
         return sowRepository.findAllByIsActiveTrue();
@@ -56,14 +55,11 @@ public class SowService {
         return sowRepository.save(sow);
     }
 
-    @Transactional
-    public void disableBySowById(Long id) {
-        Sow sow = getById(id);
-        sow.setIsActive(false);
-        sow.setDeletedAt(LocalDateTime.now());
+    public void delete(Long id) {
+        Sow sow = sowRepository.findById(id).orElseThrow(
+                () -> new EntityNotFoundException(String.format("Sow with id %s not found", id))
+        );
 
-        reproductiveCycleService.disableCycleBySowId(sow.getId());
-
-        sowRepository.save(sow);
+        sowRepository.delete(sow);
     }
 }

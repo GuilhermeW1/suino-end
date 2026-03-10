@@ -1,10 +1,9 @@
 package org.example.suino.entity;
 
 import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SoftDelete;
-import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -16,6 +15,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@SQLDelete(sql = "UPDATE sow SET isDeleted = true WHERE id = ?")
+@SQLRestriction("isDeleted = false")
 @Table(name = "sow")
 public class Sow {
 
@@ -34,11 +35,8 @@ public class Sow {
 
     @Column(nullable = false, columnDefinition = "boolean default true")
     private Boolean isActive;
-    
-    @OneToMany(mappedBy = "sow")
-    private List<ReproductiveCycle> cycles;
 
-    @OneToMany(mappedBy = "sow")
+    @OneToMany(mappedBy = "sow", cascade =  CascadeType.ALL, orphanRemoval = true)
     private List<SowEvent> sowEvents;
 
     @CreationTimestamp
@@ -48,5 +46,5 @@ public class Sow {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    private LocalDateTime deletedAt;
+    private boolean isDeleted;
 }
