@@ -9,8 +9,7 @@ import org.example.suino.web.dto.sow.SowCreateDTO;
 import org.example.suino.web.dto.sow.SowUpdateDTO;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+
 import java.util.List;
 
 @Service
@@ -19,7 +18,7 @@ public class SowService {
     private final SowRepository sowRepository;
 
     public List<Sow> getAllActive() {
-        return sowRepository.findAllByIsActiveTrue();
+        return sowRepository.findAll();
     }
 
     public Sow getById(Long id) {
@@ -36,21 +35,20 @@ public class SowService {
 
     public Sow save(SowCreateDTO sowCreateDto) {
         Sow sow = new Sow();
-        sow.setIsActive(true);
-        sow.setEarTag(sowCreateDto.getEarTag());
-        sow.setArrivalDate(sowCreateDto.getArrivalDate());
-        sow.setTitsNumber(sowCreateDto.getTitsNumber());
+        sow.setEarTag(sowCreateDto.earTag());
+        sow.setArrivalDate(sowCreateDto.arrivalDate());
+        sow.setTitsNumber(sowCreateDto.titsNumber());
         return sowRepository.save(sow);
     }
 
     @Transactional
     public Sow update(SowUpdateDTO sowDTO) {
-        Sow sow =sowRepository.findById(sowDTO.getId()).orElseThrow(
-                () -> new EntityNotFoundException(String.format("Sow with id %s not found", sowDTO.getId()))
+        Sow sow =sowRepository.findById(sowDTO.id()).orElseThrow(
+                () -> new EntityNotFoundException(String.format("Sow with id %s not found", sowDTO.id()))
         );
 
-        sow.setArrivalDate(sowDTO.getArrivalDate());
-        sow.setTitsNumber(sowDTO.getTitsNumber());
+        sow.setArrivalDate(sowDTO.arrivalDate());
+        sow.setTitsNumber(sowDTO.titsNumber());
 
         return sowRepository.save(sow);
     }

@@ -15,8 +15,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@SQLDelete(sql = "UPDATE sow SET isDeleted = true WHERE id = ?")
-@SQLRestriction("isDeleted = false")
+@SQLDelete(sql = "UPDATE sow SET is_deleted = true WHERE id = ?")
+@SQLRestriction("deleted = false")
 @Table(name = "sow")
 public class Sow {
 
@@ -33,9 +33,6 @@ public class Sow {
     @Column
     private LocalDate arrivalDate;
 
-    @Column(nullable = false, columnDefinition = "boolean default true")
-    private Boolean isActive;
-
     @OneToMany(mappedBy = "sow", cascade =  CascadeType.ALL, orphanRemoval = true)
     private List<SowEvent> sowEvents;
 
@@ -46,5 +43,6 @@ public class Sow {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
-    private boolean isDeleted;
+    @Column(columnDefinition = "boolean default false")
+    private boolean deleted;
 }

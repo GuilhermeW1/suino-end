@@ -4,18 +4,10 @@ import lombok.*;
 
 import java.time.LocalDate;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class SowResponseDTO {
-    private Long id;
-
-    private String earTag;
-
-    private Integer titsNumber;
-
-    private LocalDate arrivalDate;
-
-    private Boolean isActive;
-}
+public record SowResponseDTO (
+     Long id,
+     String earTag,
+     Integer titsNumber,
+     LocalDate arrivalDate,
+     Boolean deleted
+){}

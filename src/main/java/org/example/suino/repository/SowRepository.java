@@ -10,7 +10,5 @@ public interface SowRepository extends JpaRepository<Sow, Long> {
 
     Optional<Sow> findByEarTag(String earTag);
 
-    List<Sow> findAllByIsActiveTrue();
-
     void deleteSowById(Long id);
 }

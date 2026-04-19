@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/v1/sow")
+@RequestMapping("api/v1/sows")
 public class SowController {
 
     private final SowService sowService;

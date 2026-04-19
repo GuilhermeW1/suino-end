@@ -3,20 +3,23 @@ package org.example.suino.web.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.suino.entity.SowEvent;
-import org.example.suino.entity.Vaccine;
 import org.example.suino.service.EventService;
 import org.example.suino.service.SowService;
+import org.example.suino.web.dto.event.EventMapper;
+import org.example.suino.web.dto.event.SowEventDto;
+import org.example.suino.web.dto.event.VaccineCreateDTO;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/v1/sow/{sowId}/event")
+@RequestMapping("api/v1/sows/{sowId}/events")
 @RequiredArgsConstructor
 public class EventsController {
     private final SowService sowService;
     private final EventService eventService;
+    private final EventMapper eventMapper;
 
     @GetMapping()
     public ResponseEntity<List<SowEvent>> getEventsBySowId(@Valid @PathVariable Long sowId) {
@@ -26,11 +29,12 @@ public class EventsController {
     }
 
     @PostMapping("/vaccine")
-    public ResponseEntity<SowEvent> addVaccine(
+    public ResponseEntity<SowEventDto> addVaccine(
             @Valid
             @PathVariable Long sowId,
-            @RequestBody Vaccine vaccine)
+            @RequestBody VaccineCreateDTO vaccine)
     {
-        return ResponseEntity.ok(eventService.createVaccine(sowId, vaccine));
+        var event = eventService.createVaccine(sowId, vaccine);
+        return ResponseEntity.ok(eventMapper.toSowEventDto(event));
     }
 }

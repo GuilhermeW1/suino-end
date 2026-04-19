@@ -5,6 +5,7 @@ import org.example.suino.entity.Sow;
 import org.example.suino.entity.SowEvent;
 import org.example.suino.entity.Vaccine;
 import org.example.suino.repository.SowEventRepository;
+import org.example.suino.web.dto.event.VaccineCreateDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,10 +22,15 @@ public class EventService {
         return sowEventRepository.findAllBySow_Id(id);
     }
 
-    public SowEvent createVaccine(Long sowId, Vaccine event) {
+    public SowEvent createVaccine(Long sowId, VaccineCreateDTO event) {
         Sow sow = sowService.getById(sowId);
-        event.setSow(sow);
+        Vaccine vaccine = new Vaccine();
 
-        return sowEventRepository.save(event);
+        vaccine.setEventDate(event.eventDate());
+        vaccine.setDescription(event.description());
+        vaccine.setSow(sow);
+        vaccine.setVaccineName(event.vaccineName());
+
+         return sowEventRepository.save(vaccine);
     }
 }

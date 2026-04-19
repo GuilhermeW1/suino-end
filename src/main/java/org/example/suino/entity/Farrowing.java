@@ -10,6 +10,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Map;
 
 @Getter
 @Setter
@@ -17,7 +18,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Entity
 @Table
-public class Farrowing extends Sow{
+public class Farrowing extends SowEvent {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,4 +36,18 @@ public class Farrowing extends Sow{
     @Column
     private Integer totalBorn;
 
+    @Override
+    public Map<String, Object> getDetails() {
+        return Map.of(
+                "bornAlive", getBornAlive(),
+                "bornDeath", getBornDate(),
+                "bornDate", getBornDate(),
+                "totalBorn", getTotalBorn()
+        );
+    }
+
+    @Override
+    public String getType() {
+        return "";
+    }
 }
